@@ -21,6 +21,22 @@ let opener,activeCollection=null;
 const collectionNav=document.createElement('nav');
 collectionNav.className='collection-nav';collectionNav.hidden=true;
 collectionNav.setAttribute('aria-label','컷인 작품 선택');media.before(collectionNav);
+// 목록이 창보다 넓을 때만 스크롤 막대 대신 쪽 점을 보여 준다.
+const collectionDots=document.createElement('div');
+collectionDots.className='collection-dots';collectionDots.hidden=true;collectionDots.setAttribute('aria-hidden','true');media.before(collectionDots);
+function updateCollectionDots(){
+  const max=collectionNav.scrollWidth-collectionNav.clientWidth;
+  const pages=!collectionNav.hidden&&max>4?Math.ceil(collectionNav.scrollWidth/collectionNav.clientWidth):0;
+  collectionDots.hidden=!pages;
+  if(collectionDots.children.length!==pages){
+    collectionDots.replaceChildren();
+    for(let i=0;i<pages;i++){const dot=document.createElement('span');dot.addEventListener('click',()=>collectionNav.scrollTo({left:(collectionNav.scrollWidth-collectionNav.clientWidth)*i/(pages-1),behavior:'smooth'}));collectionDots.append(dot);}
+  }
+  const active=pages?Math.round(collectionNav.scrollLeft/max*(pages-1)):0;
+  [...collectionDots.children].forEach((dot,i)=>dot.classList.toggle('is-active',i===active));
+}
+collectionNav.addEventListener('scroll',updateCollectionDots,{passive:true});
+globalThis.addEventListener?.('resize',updateCollectionDots);
 function releaseVideo(){const video=media.querySelector('video');if(video){video.pause();video.removeAttribute('src');video.load();}}
 
 function openWork(item,button,collection=item.collection){
@@ -52,8 +68,9 @@ function openWork(item,button,collection=item.collection){
   if(item.image){const img=new Image();img.src=item.image;img.alt=item.title;media.append(img);}
   else{const video=document.createElement('video');const dimensions=item.dimensions||(item.slug==='paranoia'?[1080,1080]:item.slug==='until-i-know'?[960,960]:item.slug==='critical'?[1276,962]:[1280,720]);video.width=dimensions[0];video.height=dimensions[1];video.style.aspectRatio=dimensions.join(' / ');video.style.setProperty('--video-ratio',dimensions[0]/dimensions[1]);video.dataset.work=item.slug;video.style.objectFit='contain';video.src=`/assets/${item.slug}.mp4`;if(!item.videoPoster)video.poster=`/assets/${item.slug}.jpg`;video.controls=true;video.playsInline=true;video.preload='metadata';video.loop=!!item.loop;video.muted=!!item.loop;video.setAttribute('aria-label',item.title);media.append(video);}
   document.body.classList.add('modal-open');if(!alreadyOpen){viewer.showModal();document.querySelector('#close-viewer').focus();}
+  updateCollectionDots();
 }
-function cleanViewer(){releaseVideo();media.replaceChildren();collectionNav.replaceChildren();activeCollection=null;collectionNav.hidden=true;viewer.classList.remove('has-collection');document.body.classList.remove('modal-open');opener?.focus();}
+function cleanViewer(){releaseVideo();media.replaceChildren();collectionNav.replaceChildren();activeCollection=null;collectionNav.hidden=true;collectionDots.hidden=true;viewer.classList.remove('has-collection');document.body.classList.remove('modal-open');opener?.focus();}
 document.querySelector('#close-viewer').addEventListener('click',()=>viewer.close());
 viewer.addEventListener('close',cleanViewer);
 viewer.addEventListener('click',e=>{const r=viewer.getBoundingClientRect();if(e.target===viewer&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))viewer.close();});
