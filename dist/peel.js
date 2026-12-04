@@ -54,7 +54,7 @@ window.attachPeel=function(button,img){
   img.draggable=false;if(img.style)img.style.pointerEvents='none';
   button.addEventListener('contextmenu',e=>e.preventDefault());
   button.addEventListener('pointerleave',()=>{target=0;animate();});
-  button.addEventListener('focus',()=>{if(!reduced.matches&&matchMedia('(hover: hover)').matches){targetHeading=Math.atan2(-.714,.7);target=Math.min(w,h)*.18;animate();}});
+  button.addEventListener('focus',()=>{if(!reduced.matches&&matchMedia('(hover: hover)').matches&&button.matches(':focus-visible')){targetHeading=Math.atan2(-.714,.7);target=Math.min(w,h)*.18;animate();}});
   button.addEventListener('blur',()=>{target=0;animate();});
   reduced.addEventListener('change',()=>{if(reduced.matches){target=0;depth=0;draw();}});
 };
