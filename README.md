@@ -25,6 +25,16 @@
   새 항목은 둘 다 대성공: `crosscheck`(원본 `../교차검증수사대/04_출력/대성공-목업.mp4`, 1280x720 30fps), `mint`(원본 `../민트 컷인/04_출력/WebP-6종-6초/민트-페어-대성공.webp`, 투명이라 흰 바탕에 올림, 724x542 18fps).
   만드는 코드: `python tools/make-cutin-media.py`. 프로그램 표기는 교차검증수사대 `HTML Canvas · JavaScript`, Mint `Blender · JavaScript`, 나머지는 After Effects.
   `chalna.*`, `dgu.*` 파일은 assets에 남겨 두었고 페이지에서 참조하지 않는다. 로컬 미리 보기에서 두 항목의 썸네일·영상 재생을 확인했고 `node tools/check-new-works.cjs`, `node tools/test-range.mjs` 통과. 사용자 요청으로 main에 푸시해 배포했다.
+- 2026-12-05 변경(사용자 요청). 위 순서·항목 기록보다 이 항목이 현재 상태다.
+  Motion 카드: 2026 REEL, Until I Know, VOID, MORGENSHTERN, Cut-in Collection, 데스트루도의 사자. Western을 빼고 `destrudo`를 넣었다.
+  `destrudo` 원본은 `../포트폴리오/デストルドーの使者.mp4`(실루엣판), 미리보기는 `../포트폴리오/데사자-포트폴리오판-프리뷰-라이터.mp4`를 그대로 복사, 썸네일은 제목 화면(44.5초).
+  컷인 컬렉션 6개, 순서: 비 오는 도시(`rain-city`), 저택(`mansion`), 인간실각살인벽(`ningen`), 교차검증수사대(`crosscheck-success`), 도쿄멸망 1999, Lemon(`lemon-success`). PARANOIA와 Mint를 뺐고 교차검증수사대·Lemon은 성공 판으로 바꿨다.
+  비 오는 도시는 네 편을 2x2로 엮은 영상이다. 카드 비율(1.45)과 달라 카드 썸네일 `rain-city-thumb.jpg`와 카드 미리보기 `rain-city-preview.mp4`는 위아래를 검게 채웠고, 뷰어 목록의 작은 썸네일도 이 항목만 잘리지 않게 했다(`style.css`).
+  Lemon 성공은 투명 GIF라 대성공 영상 첫 프레임에서 만든 종이 바탕 위에 올렸다. 저택은 원본이 480x270 GIF라 960x540으로 키웠다.
+  만드는 코드: `python tools/make-media-20261205.py`(원본 대응은 파일 머리말). 컬렉션 카드의 프로그램 표기는 `After Effects · Python · JavaScript`.
+  `western*`, `paranoia.*`, `mint.*`, `critical.*`, `crosscheck.*` 파일은 assets에 남겨 두었고 페이지에서 참조하지 않는다.
+  로컬 미리 보기에서 두 페이지의 카드, 컬렉션 6개 전환, 데스트루도 재생 정보를 확인했고 `node tools/check-new-works.cjs`, `node tools/test-range.mjs` 통과.
+  같은 날 일러스트 2번을 같은 캐릭터의 새 그림 `../포트폴리오/1 (10).png`로 교체했다(`tools/illustration/README.md` 마지막 항목). 사용자 요청으로 위 변경과 함께 main에 푸시해 배포했다.
 - Illustration 6개: 스티커 5개, 흰 우표 1개.
   2026-11-18 네 번째 그림을 원본 `../포트폴리오/1 (8).png`로 교체. 기존 스티커 제작 코드(`a060876:refine_assets.py`)의 외곽 연결 흰 배경 제거·28px 여백·31px 최대 필터·미세 불규칙 크림색 테두리·내부 구멍 채움을 동일하게 적용했다. 웹용: `sticker-04.webp`, 재생성: `python tools/make-illustration-04.py`(Pillow 필요). 확대 보기 설명: `캐릭터 출처: Darkest Dungeon`. 원본과 기존 우표 파일은 보존했다.
   2026-11-18 다섯 번째 그림을 원본 `../포트폴리오/1 (9).png`로 교체(확대 보기 설명: `커미션 작업 · 캐릭터: 신청자 OC`)하고, 스티커 1~5번을 한 가지 종이색 방식으로 다시 만들었다. 상세와 재생성 방법은 `tools/illustration/README.md`의 마지막 항목. 4번 재생성은 `python tools/illustration/rebuild.py 4 --publish-assets`를 쓴다(`make-illustration-04.py`는 이전 방식). 사용자 요청으로 커밋 601422a를 main에 푸시해 배포했고, 실제 주소의 스티커 1~5번과 app.js가 로컬과 같은 것을 확인했다. 브라우저 화면 확인은 하지 않았다.

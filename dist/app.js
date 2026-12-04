@@ -1,9 +1,10 @@
 const cutins = [
+  {title:'비 오는 도시',slug:'rain-city',dimensions:[1280,720],software:'Python · Blender'},
+  {title:'저택',slug:'mansion',dimensions:[960,540],software:'Python'},
+  {title:'인간실각살인벽',slug:'ningen',dimensions:[960,540],software:'Python · Photoshop'},
+  {title:'교차검증수사대',slug:'crosscheck-success',dimensions:[1280,720],software:'HTML Canvas · JavaScript'},
   {title:'도쿄멸망 1999',slug:'tokyo-1999',dimensions:[1280,960]},
-  {title:'교차검증수사대',slug:'crosscheck',dimensions:[1280,720],software:'HTML Canvas · JavaScript'},
-  {title:'PARANOIA',slug:'paranoia',dimensions:[1080,1080]},
-  {title:'Lemon',slug:'critical',dimensions:[1276,962]},
-  {title:'Mint',slug:'mint',dimensions:[724,542],software:'Blender · JavaScript'}
+  {title:'Lemon',slug:'lemon-success',dimensions:[1276,962]}
 ].map(item=>({software:'After Effects',...item}));
 const isHSY=/^\/HSY(?:\.html)?\/?$/i.test(location.pathname);
 const works = [
@@ -11,8 +12,8 @@ const works = [
   {title:'Until I Know',slug:'until-i-know',software:'After Effects · Clip Studio Paint'},
   {title:'VOID',slug:'void',description:'캐릭터 일러스트: 공주, 에뜨, 먕, 에규',software:'After Effects',dimensions:[1280,720]},
   {title:'MORGENSHTERN',slug:'morgenshtern',software:'After Effects'},
-  {...cutins[0],title:'Cut-in Collection',collection:cutins},
-  {title:'Western',slug:'western',software:'After Effects',dimensions:[1280,960]}
+  {...cutins[0],title:'Cut-in Collection',thumb:'rain-city-thumb',software:'After Effects · Python · JavaScript',collection:cutins},
+  {title:'데스트루도의 사자',slug:'destrudo',software:'Python · Blender',dimensions:[1280,720]}
 ];
 const viewer=document.querySelector('#viewer');
 const media=document.querySelector('#viewer-media');

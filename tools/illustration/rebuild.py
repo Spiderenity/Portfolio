@@ -5,7 +5,7 @@ from PIL import Image, ImageOps
 from sticker import make_sticker
 
 ROOT = Path(__file__).resolve().parents[2]
-SOURCES = {1: '1 (1).jpg', 2: '1 (1).png', 3: '1 (2).png',
+SOURCES = {1: '1 (1).jpg', 2: '1 (10).png', 3: '1 (2).png',
            4: '1 (8).png', 5: '1 (9).png', 6: '1 (5).png'}
 
 def main():
@@ -35,6 +35,16 @@ def main():
     else:
         # No lossy pre-encode: it damaged the hidden RGB under transparent pixels.
         image.thumbnail((1800, 1800))
+        if args.number == 2:
+            # 1 (10).png: 그림에서 떨어져 떠 있는 작은 점(지우다 남은 자국)을 뺀다.
+            # 그림 한가운데와 이어진 덩어리만 남긴다.
+            from PIL import ImageChops, ImageDraw
+            alpha = image.getchannel('A')
+            solid = alpha.point(lambda v: 255 if v > 16 else 0)
+            ImageDraw.floodfill(solid, (image.width // 2, image.height // 2), 128, thresh=0)
+            main = solid.point(lambda v: 255 if v == 128 else 0)
+            print('removed speck pixels:', solid.histogram()[255])
+            image.putalpha(ImageChops.multiply(alpha, main))
         image = make_sticker(image, args.number)
         name = f'sticker-{args.number:02}.webp'
     destination = ROOT/'dist/assets' if args.publish_assets else args.output_dir
